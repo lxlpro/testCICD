@@ -1,0 +1,15 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model Student {
+  id     Int    @id @default(autoincrement())
+  name   String @db.VarChar(100)
+  age    Int
+  gender String @db.VarChar(10) // Prisma 不直接支持 ENUM，用 String 模拟
+}
